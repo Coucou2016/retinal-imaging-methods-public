@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-07T21:50:43.919980+00:00",
+  "generated_at": "2026-12-14T03:58:40.014048+00:00",
   "source_workspace": "E:\\Projects\\20260522-retinal-imaging",
   "layout": "flat (single directory, no sub-directories)",
-  "n_files": 353,
-  "total_bytes": 45813823,
+  "n_files": 354,
+  "total_bytes": 45939228,
   "rewrites": {
     "python_imports": "package-qualified -> flat module names",
     "root_computation": "parents[1] -> parent",
@@ -756,14 +756,14 @@
     },
     {
       "name": "fig15_score_shift.pdf",
-      "bytes": 32330,
-      "sha256": "c062cf97392c0740a617b4e1deab0b55ccce9399c34d69d44931a151eaa1c50a",
+      "bytes": 32343,
+      "sha256": "0c5a92490ec11870634d8f98d131dd3b24a50c34e4214f8c1e78440fdba329ca",
       "origin": "docs/paper_assets/fig15_score_shift.pdf"
     },
     {
       "name": "fig15_score_shift.png",
-      "bytes": 210282,
-      "sha256": "0d9cf2e4c9c7097e7d51d79fd5e42c184523e774098878d07293dc39bb5b873c",
+      "bytes": 217857,
+      "sha256": "6137ff51e735fd84df3eeaea30ce3e04664ad8a58c685b9121be70e82c7d9bab",
       "origin": "docs/paper_assets/fig15_score_shift.png"
     },
     {
@@ -972,8 +972,8 @@
     },
     {
       "name": "FLAT_FILE_INDEX.md",
-      "bytes": 24700,
-      "sha256": "cb06ead9e83ebfa06739c9f81c003a33ab40ad9111817aa34aacf22b6b6ecf18",
+      "bytes": 24759,
+      "sha256": "deed7ebfcb333ea2008004cd923b769a965a26cb22d7a6e43675c2e5eef266bc",
       "origin": "generated"
     },
     {
@@ -1115,6 +1115,12 @@
       "origin": "docs/paper/manuscript.pdf"
     },
     {
+      "name": "manuscript_en.md",
+      "bytes": 139535,
+      "sha256": "2f9c54ea3d0b8d0fa1e81b3a1ce0518d0ca95f2e8174e77c2d220b6191cbfe1d",
+      "origin": "docs/paper/manuscript_en_v1.md"
+    },
+    {
       "name": "manuscript_numbers.json",
       "bytes": 393224,
       "sha256": "ebdaf33b976c1c03615bbc1a75973c948c00ea91594d5383febf7947bd2dd77e",
@@ -1128,26 +1134,26 @@
     },
     {
       "name": "manuscript_zh.docx",
-      "bytes": 4925691,
-      "sha256": "321d8c76f86a19468a930a413f2da67dfbd7e51bb20b4ec9f445b7daa4b927d9",
+      "bytes": 4931770,
+      "sha256": "8d2ab25ce46967a4c540dc87b33879715d4e134ac5b8d044520a50469566723e",
       "origin": "docs/paper/manuscript_zh_v3.docx"
     },
     {
       "name": "manuscript_zh.html",
-      "bytes": 131609,
-      "sha256": "ee914c3b8e036ef7e9037b9350f980f99d30548e4f5ffc5451ecc01afa4792ed",
+      "bytes": 129608,
+      "sha256": "017439c14df33cab3b6f8b06b8b66b13016a4bcd7ba5b9d1b088ddfb5c12be84",
       "origin": "docs/paper/manuscript_zh_v3.html"
     },
     {
       "name": "manuscript_zh.md",
-      "bytes": 107871,
-      "sha256": "c1aea1c472b4a6a1b335ec84ce3c8bac434cae0efe41278e11a4b366568c6943",
+      "bytes": 107097,
+      "sha256": "4dcbd04e4c0e8e8ead10d04d941e6f8f97e93f867c5de835be5499e88fa5b66d",
       "origin": "docs/paper/manuscript_zh_v2.md"
     },
     {
       "name": "manuscript_zh.pdf",
-      "bytes": 6243034,
-      "sha256": "aff7cde4173a76b4630160b3bd12b3c3b45d08fea4127b0837a6b7dc66be459f",
+      "bytes": 6217953,
+      "sha256": "9d2fee2e786de2da6d0bc889518528e65d9de77eabf208b2ef34ea5f65eff437",
       "origin": "docs/paper/manuscript_zh_v3.pdf"
     },
     {
@@ -1441,7 +1447,7 @@
     {
       "name": "rebuild_paper_figures.py",
       "bytes": 48362,
-      "sha256": "6522f80151a842a13995564791a65cc1b43a11e681ddad701fe61d03fdeda585",
+      "sha256": "0f04cde62c6a2d0ea34ce186a9ad8160a5cfe94c9a9594b6685e88cc2011a19d",
       "origin": "scripts/rebuild_paper_figures.py"
     },
     {

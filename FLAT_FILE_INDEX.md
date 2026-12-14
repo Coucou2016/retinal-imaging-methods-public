@@ -3,8 +3,8 @@
 Authoritative map for this flat snapshot: **flat filename -> original
 nested path**.  Every entry is one level deep; there are no directories.
 
-Generated: 2026-11-07T21:50:42+00:00  
-Copied: 344  |  Generated: 7
+Generated: 2026-12-14T03:58:39+00:00  
+Copied: 345  |  Generated: 7
 
 ## Generated for this snapshot
 
@@ -202,6 +202,7 @@ Copied: 344  |  Generated: 7
 | `manuscript.html` | `docs/paper/manuscript.html` |
 | `manuscript.md` | `docs/paper/manuscript.md` |
 | `manuscript.pdf` | `docs/paper/manuscript.pdf` |
+| `manuscript_en.md` | `docs/paper/manuscript_en_v1.md` |
 | `manuscript_numbers.json` | `results/real_rfmid/analysis_sel/manuscript_numbers.json` |
 | `manuscript_tables.py` | `scripts/manuscript_tables.py` |
 | `manuscript_zh.docx` | `docs/paper/manuscript_zh_v3.docx` |

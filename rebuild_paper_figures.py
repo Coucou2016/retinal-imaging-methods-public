@@ -734,7 +734,7 @@ def fig13_score_shift() -> Path:
         ax.hist(tneg, bins=bins, density=True, histtype="step", linewidth=0.9,
                 linestyle="--", color=ACCENT, label="Test negatives")
         shift = tt["per_arm"][arm]["aggregate"]["negative_mean_shift"]
-        ax.set_title(f"{arm}   Δμ = {shift['mean']:+.3f} ± {shift['sd']:.3f}",
+        ax.set_title(f"{arm}   Δμ = {shift['mean']:+.4f} ± {shift['sd']:.4f}",
                      fontsize=5.8, pad=2.5)
         ax.set_xlim(0, 1)
         ax.set_ylim(0, None)
