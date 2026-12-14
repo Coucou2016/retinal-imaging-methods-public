@@ -36,8 +36,15 @@ GRID = "#D8D8D8"
 APPLIED = False
 
 
-def apply(base_size: float = 8.5, cjk: bool = False) -> None:
-    """Activate the shared style. Safe to call repeatedly."""
+def apply(base_size: float = 10.0, cjk: bool = True) -> None:
+    """Activate the shared style. Safe to call repeatedly.
+
+    ``base_size`` is the type size in points at the final print width.  The
+    manuscript targets a 10 号 body at a 15.6 cm column, so the default is 10.
+    ``cjk`` is on by default so that any Chinese glyph that slips into a panel
+    (axis note, arm label, endpoint name) renders with SimSun/SimHei instead of
+    a tofu box.
+    """
     global APPLIED
     try:
         import scienceplots  # noqa: F401
@@ -54,6 +61,7 @@ def apply(base_size: float = 8.5, cjk: bool = False) -> None:
         )
 
     serif = ["Times New Roman", "Times", "Nimbus Roman", "DejaVu Serif"]
+    sans = ["SimHei", "Microsoft YaHei", "Noto Sans CJK SC", "DejaVu Sans"]
     if cjk:
         serif += ["SimSun", "SimHei", "Microsoft YaHei", "Noto Serif CJK SC"]
 
@@ -61,6 +69,7 @@ def apply(base_size: float = 8.5, cjk: bool = False) -> None:
         {
             "font.family": "serif",
             "font.serif": serif,
+            "font.sans-serif": sans,
             "mathtext.fontset": "stix",
             "axes.unicode_minus": False,
             "font.size": base_size,
@@ -68,7 +77,7 @@ def apply(base_size: float = 8.5, cjk: bool = False) -> None:
             "axes.titlesize": base_size + 1.0,
             "xtick.labelsize": base_size - 0.5,
             "ytick.labelsize": base_size - 0.5,
-            "legend.fontsize": base_size - 1.0,
+            "legend.fontsize": base_size - 0.5,
             "axes.linewidth": 0.7,
             "axes.grid": False,
             "grid.linewidth": 0.45,
@@ -78,10 +87,10 @@ def apply(base_size: float = 8.5, cjk: bool = False) -> None:
             "ytick.major.width": 0.6,
             "xtick.minor.width": 0.4,
             "ytick.minor.width": 0.4,
-            "xtick.major.size": 2.6,
-            "ytick.major.size": 2.6,
-            "lines.linewidth": 1.0,
-            "lines.markersize": 3.2,
+            "xtick.major.size": 2.8,
+            "ytick.major.size": 2.8,
+            "lines.linewidth": 1.1,
+            "lines.markersize": 3.6,
             "patch.linewidth": 0.4,
             "savefig.dpi": 600,
             "figure.dpi": 200,

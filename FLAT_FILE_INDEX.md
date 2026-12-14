@@ -3,7 +3,7 @@
 Authoritative map for this flat snapshot: **flat filename -> original
 nested path**.  Every entry is one level deep; there are no directories.
 
-Generated: 2026-12-14T03:58:39+00:00  
+Generated: 2026-12-14T17:33:59+00:00  
 Copied: 345  |  Generated: 7
 
 ## Generated for this snapshot

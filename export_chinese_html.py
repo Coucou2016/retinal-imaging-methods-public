@@ -282,7 +282,7 @@ def main() -> int:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>视网膜多病种筛查中的单调质量路由与共享多标签头</title>
+<title>视网膜多病种筛查中质量路由增益的来源与稳定性</title>
 <style>{CSS}</style>
 {MATHJAX}
 </head>

@@ -173,10 +173,10 @@ def fig1_architecture() -> Path:
 
     ax.text(4.55, 1.50,
             "E5 adds the backbone router; E0–E4 differ only in the shaded fusion and head blocks",
-            fontsize=6.0, color="#333333", ha="left", va="center")
-    ax.text(0.10, 5.32, "a  pixel to score", fontsize=6.8, fontweight="bold")
-    ax.text(4.55, 5.32, "b  fusion and heads", fontsize=6.8, fontweight="bold")
-    ax.text(6.95, 5.32, "c  evaluation", fontsize=6.8, fontweight="bold")
+            fontsize=7.4, color="#333333", ha="left", va="center")
+    ax.text(0.10, 5.32, "(a) Pixel to score", fontsize=8.2, fontweight="bold")
+    ax.text(4.55, 5.32, "(b) Fusion and heads", fontsize=8.2, fontweight="bold")
+    ax.text(6.95, 5.32, "(c) Evaluation", fontsize=8.2, fontweight="bold")
     fig.subplots_adjust(0, 0, 1, 1)
     return save(fig, "fig1_architecture")
 
@@ -214,10 +214,10 @@ def fig2_fundus() -> Path:
             ax.imshow(Image.open(pairs[i][0]).convert("RGB"))
             ax.set_xlabel(
                 "q = (%.2f, %.2f, %.2f)" % tuple(float(v) for v in ql[i]),
-                fontsize=5.2, labelpad=1.5,
+                fontsize=6.8, labelpad=1.5,
             )
         axes[row, 0].set_ylabel(
-            f"{name}\nn = {len(pool)}", fontsize=7.2, labelpad=2,
+            f"{name}\nn = {len(pool)}", fontsize=8.6, labelpad=2,
         )
     fig.subplots_adjust(left=0.10, right=0.99, top=0.985, bottom=0.055, hspace=0.12, wspace=0.04)
     return save(fig, "fig5_fundus_quality_embed")
@@ -247,15 +247,15 @@ def fig3_quality_counts() -> Path:
             if f > 0.055:
                 ax.text(b.get_x() + b.get_width() / 2, b.get_y() + f / 2,
                         f"{f*100:.1f}%\n({int(v)})", ha="center", va="center",
-                        fontsize=5.6, color="white", linespacing=1.2)
+                        fontsize=8.4, color="white", linespacing=1.2)
             else:
                 ax.text(b.get_x() + b.get_width() / 2, b.get_y() + f / 2,
                         f"({int(v)})", ha="center", va="center",
-                        fontsize=5.4, color="#333333")
+                        fontsize=8.2, color="#333333")
         bottom += frac
 
     ax.set_xticks(x)
-    ax.set_xticklabels([f"{k}\nn = {len(v)}" for k, v in idx.items()], fontsize=6.4)
+    ax.set_xticklabels([f"{k}\nn = {len(v)}" for k, v in idx.items()], fontsize=7.8)
     ax.set_ylabel("Share of images")
     ax.set_ylim(0, 1)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
@@ -288,11 +288,11 @@ def fig4_ablation() -> Path:
     ax.bar(x + w / 2, dr, w, color=[ARM_COLORS[a] for a in arms], alpha=0.42,
            edgecolor="white", linewidth=0.5, label="DR AUROC")
     for xi, m, d in zip(x, macro, dr):
-        ax.text(xi - w / 2, m + 0.012, f"{m:.3f}", ha="center", va="bottom", fontsize=5.6)
-        ax.text(xi + w / 2, d + 0.012, f"{d:.3f}", ha="center", va="bottom", fontsize=5.6)
+        ax.text(xi - w / 2, m + 0.012, f"{m:.3f}", ha="center", va="bottom", fontsize=8.4)
+        ax.text(xi + w / 2, d + 0.012, f"{d:.3f}", ha="center", va="bottom", fontsize=8.4)
 
     ax.set_xticks(x)
-    ax.set_xticklabels([TICK[a] for a in arms], fontsize=6.2)
+    ax.set_xticklabels([TICK[a] for a in arms], fontsize=7.6)
     ax.set_ylabel("AUROC on the held-out test split")
     ax.set_ylim(0.84, 0.98)
     ax.set_yticks([0.85, 0.90, 0.95])
@@ -337,19 +337,19 @@ def fig5_paired() -> Path:
         ax.plot([e["delta"]], [y], "o", color=col, markersize=4.2, zorder=3)
         ax.text(e["ci_high"] + 0.0016, y,
                 f"{e['delta']:+.3f}\n[{e['ci_low']:+.3f}, {e['ci_high']:+.3f}]",
-                va="center", ha="left", fontsize=5.6, color="#222222",
+                va="center", ha="left", fontsize=8.4, color="#222222",
                 linespacing=1.15)
 
     ax.axvline(0, color=ACCENT, linewidth=0.8, linestyle="--", zorder=1)
     ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([r[2] for r in rows][::-1], fontsize=6.0)
+    ax.set_yticklabels([r[2] for r in rows][::-1], fontsize=7.4)
     ax.set_xlabel("Paired difference in AUROC")
     ax.set_xlim(-0.038, 0.086)
     ax.set_ylim(-0.62, len(rows) - 0.38)
     ax.grid(True, axis="x", color=GRID, linewidth=0.45, linestyle=":")
     ax.set_axisbelow(True)
     ax.tick_params(axis="y", length=0)
-    ax.set_title("a  point estimate and 95% interval", fontsize=7.0, loc="left", pad=5)
+    ax.set_title("(a) Point estimate and 95% interval.", fontsize=8.4, loc="left", pad=5)
 
     if boot is not None:
         grid = np.linspace(-0.045, 0.045, 361)
@@ -367,7 +367,7 @@ def fig5_paired() -> Path:
             axr.plot(grid, y + dens, color=col, linewidth=0.7)
             share = float((d < 0).mean())
             axr.text(-0.0435, y - 0.07, f"{share*100:.0f}% of replicates below zero",
-                     fontsize=5.2, color="#333333", va="top", ha="left")
+                     fontsize=6.8, color="#333333", va="top", ha="left")
         axr.axvline(0, color=ACCENT, linewidth=0.8, linestyle="--", zorder=1)
         axr.set_yticks(range(len(rows)))
         axr.set_yticklabels([])
@@ -377,7 +377,7 @@ def fig5_paired() -> Path:
         axr.grid(True, axis="x", color=GRID, linewidth=0.45, linestyle=":")
         axr.set_axisbelow(True)
         axr.tick_params(axis="y", length=0)
-        axr.set_title("b  resampling mass, 1000 replicates", fontsize=7.0, loc="left", pad=5)
+        axr.set_title("(b) Resampling mass, 1000 replicates.", fontsize=8.4, loc="left", pad=5)
 
     fig.subplots_adjust(left=0.235, right=0.985, top=0.90, bottom=0.135)
     return save(fig, "fig10_paired_delta")
@@ -410,7 +410,7 @@ def fig6_endpoint_delta() -> Path:
             ticks.append(ypos)
             labels.append(EP_LABEL[ep].replace("\n", " "))
             ypos -= 1.0
-        ax.text(-0.128, top + 0.85, title, fontsize=6.2, color="#222222",
+        ax.text(-0.128, top + 0.85, title, fontsize=7.6, color="#222222",
                 ha="left", va="bottom", linespacing=1.3)
         ypos -= 1.5
         if gi < len(pairs) - 1:
@@ -418,7 +418,7 @@ def fig6_endpoint_delta() -> Path:
 
     ax.axvline(0, color="#333333", linewidth=0.75, linestyle="--")
     ax.set_yticks(ticks)
-    ax.set_yticklabels(labels, fontsize=5.5)
+    ax.set_yticklabels(labels, fontsize=8.4)
     ax.set_ylim(ypos + 0.4, 1.6)
     ax.set_xlim(-0.135, 0.135)
     ax.set_xlabel("Difference in AUROC (95% bootstrap interval)")
@@ -440,14 +440,14 @@ def fig7_roc(arm: str = "E5") -> Path:
         fpr, tpr, _ = roc_curve(y, p)
         ax.plot(fpr, tpr, color=ARM_COLORS[arm], linewidth=1.15)
         ax.plot([0, 1], [0, 1], linestyle="--", linewidth=0.6, color="#AAAAAA")
-        ax.set_title(f"{EP_LABEL[ep]}\nAUROC {auc(fpr, tpr):.3f}", fontsize=6.0, pad=2.5)
+        ax.set_title(f"{EP_LABEL[ep]}\nAUROC {auc(fpr, tpr):.3f}", fontsize=7.4, pad=2.5)
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)
         ax.set_xticks([0, 0.5, 1])
         ax.set_yticks([0, 0.5, 1])
         ax.tick_params(labelsize=5.2, length=2)
-        ax.set_xlabel("1 − specificity", fontsize=5.6, labelpad=1)
-        ax.set_ylabel("Sensitivity", fontsize=5.6, labelpad=1)
+        ax.set_xlabel("1 − specificity", fontsize=8.4, labelpad=1)
+        ax.set_ylabel("Sensitivity", fontsize=8.4, labelpad=1)
     fig.tight_layout(pad=0.25, w_pad=0.6, h_pad=0.5)
     return save(fig, "fig8_roc_curves")
 
@@ -473,14 +473,14 @@ def fig8_reliability(arm: str = "E5") -> Path:
         ax.plot([0, 1], [0, 1], linestyle="--", linewidth=0.65, color="#999999")
         ax.plot(mp, mt, "o-", color=ARM_COLORS[arm], markersize=2.6, linewidth=1.0)
         ece = float(np.sum(np.abs(np.array(mt) - np.array(mp)) * np.array(cnt)) / len(p))
-        ax.set_title(f"{EP_LABEL[ep].replace(chr(10), ' ')}   ECE {ece:.3f}", fontsize=6.2, pad=3)
+        ax.set_title(f"{EP_LABEL[ep].replace(chr(10), ' ')}   ECE {ece:.3f}", fontsize=7.6, pad=3)
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)
         ax.set_aspect("equal")
-        ax.set_xlabel("Mean predicted probability", fontsize=5.8)
+        ax.set_xlabel("Mean predicted probability", fontsize=7.2)
         ax.tick_params(labelsize=5.4, length=2)
         ax.grid(True, color=GRID, linewidth=0.4, linestyle=":")
-    axes[0].set_ylabel("Observed frequency", fontsize=5.8)
+    axes[0].set_ylabel("Observed frequency", fontsize=7.2)
     fig.tight_layout(pad=0.3)
     return save(fig, "fig3_calibration")
 
@@ -501,11 +501,11 @@ def fig9_ece_by_endpoint() -> Path:
                edgecolor="white", linewidth=0.4)
     for xi, e in zip(x, eps):
         ax.text(xi, -0.008, f"{float(rows[e]['prevalence_test']):.3f}",
-                ha="center", va="top", fontsize=5.0, color="#555555")
+                ha="center", va="top", fontsize=6.8, color="#555555")
     ax.set_xticks(x)
-    ax.set_xticklabels([EP_LABEL[e] for e in eps], fontsize=5.4)
+    ax.set_xticklabels([EP_LABEL[e] for e in eps], fontsize=8.2)
     ax.set_ylabel("Expected calibration error")
-    ax.set_xlabel("Endpoint, ordered by test prevalence (values below the axis)", fontsize=6.0)
+    ax.set_xlabel("Endpoint, ordered by test prevalence (values below the axis)", fontsize=7.4)
     ax.set_ylim(0, 0.30)
     ax.grid(True, axis="y", color=GRID, linewidth=0.45, linestyle=":")
     ax.set_axisbelow(True)
@@ -541,16 +541,16 @@ def fig10_ladder() -> Path:
         ax.bar(x + (i - 2.0) * w, vals, w, color=col, label=name,
                edgecolor="white", linewidth=0.35)
     ax.axhline(0.05, linestyle=":", linewidth=0.6, color="#888888")
-    ax.text(len(arms) - 0.45, 0.053, "0.05", fontsize=5.2, color="#666666", ha="right")
+    ax.text(len(arms) - 0.45, 0.053, "0.05", fontsize=6.8, color="#666666", ha="right")
     ax.set_xticks(x)
-    ax.set_xticklabels(arms, fontsize=6.6)
+    ax.set_xticklabels(arms, fontsize=8.0)
     ax.set_ylabel("Macro per-endpoint ECE on test")
     ax.set_ylim(0, 0.185)
     ax.grid(True, axis="y", color=GRID, linewidth=0.45, linestyle=":")
     ax.set_axisbelow(True)
     ax.legend(frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.5, 1.14),
               columnspacing=0.7, handlelength=0.9, handletextpad=0.3)
-    ax.set_title("(a) mapped on validation, scored on test", fontsize=6.6, pad=13)
+    ax.set_title("(a) Mapped on validation, scored on test.", fontsize=8.0, pad=13)
 
     ax2 = fig.add_subplot(gs[0, 1])
     marks = {"E2": "^", "E3": "o", "E4": "D", "E5": "s"}
@@ -571,8 +571,8 @@ def fig10_ladder() -> Path:
     ax2.axhline(0.0, linewidth=0.5, color="#CCCCCC")
     ax2.set_xlabel("logit of endpoint prevalence")
     ax2.set_ylabel("Fitted Platt intercept")
-    ax2.set_title("(b) intercept tracks prevalence", fontsize=6.6, pad=6)
-    ax2.legend(frameon=False, fontsize=5.4, loc="upper left", handletextpad=0.3,
+    ax2.set_title("(b) Intercept tracks prevalence.", fontsize=8.0, pad=6)
+    ax2.legend(frameon=False, fontsize=8.2, loc="upper left", handletextpad=0.3,
                borderaxespad=0.2, labelspacing=0.28)
     ax2.grid(True, color=GRID, linewidth=0.4, linestyle=":")
     ax2.tick_params(labelsize=5.6, length=2)
@@ -595,7 +595,7 @@ def fig11_headline_calibrated() -> Path:
            color="#A9BCCD", label="After temperature", edgecolor="white", linewidth=0.4)
     a0.set_ylim(0.84, 0.96)
     a0.set_ylabel("Macro AUROC")
-    a0.set_title("(a) ranking is unchanged", fontsize=6.8, pad=4)
+    a0.set_title("(a) Ranking is unchanged.", fontsize=8.2, pad=4)
 
     a1 = axes[1]
     raw = [head[a]["mean_head_ece_raw"] for a in arms]
@@ -606,17 +606,17 @@ def fig11_headline_calibrated() -> Path:
            edgecolor="white", linewidth=0.4)
     for xi, r, p in zip(x, raw, post):
         a1.text(xi + w / 2, max(r, p) + 0.006, f"{p:.3f}", ha="center", va="bottom",
-                fontsize=5.0, rotation=90)
+                fontsize=6.8, rotation=90)
     a1.set_ylabel("Mean per-endpoint ECE")
     a1.set_ylim(0, 0.20)
-    a1.set_title("(b) calibration error rises", fontsize=6.8, pad=4)
+    a1.set_title("(b) Calibration error rises.", fontsize=8.2, pad=4)
 
     for ax in axes:
         ax.set_xticks(x)
-        ax.set_xticklabels(arms, fontsize=6.4)
+        ax.set_xticklabels(arms, fontsize=7.8)
         ax.grid(True, axis="y", color=GRID, linewidth=0.45, linestyle=":")
         ax.set_axisbelow(True)
-        ax.legend(frameon=False, fontsize=5.4, loc="lower right", handlelength=1.1)
+        ax.legend(frameon=False, fontsize=8.2, loc="lower right", handlelength=1.1)
     fig.tight_layout(pad=0.3, w_pad=1.2)
     return save(fig, "fig13_headline_calibrated")
 
@@ -661,17 +661,17 @@ def fig12_threshold_transfer() -> Path:
         ax.scatter(xi + w / 2 + jm, [r["test_sensitivity_matched"] for r in rows], s=3.4,
                    color="#5E7B9B", linewidths=0, zorder=4)
         ax.text(xi - w / 2, frozen[xi] + ferr[xi] + 0.012, f"{frozen[xi]:.2f}", ha="center",
-                va="bottom", fontsize=4.9)
+                va="bottom", fontsize=6.8)
         ax.text(xi + w / 2, matched[xi] + merr[xi] + 0.012, f"{matched[xi]:.2f}", ha="center",
-                va="bottom", fontsize=4.9, color="#31506E")
+                va="bottom", fontsize=6.8, color="#31506E")
     ax.set_xticks(x)
-    ax.set_xticklabels([TICK[a] for a in arms], fontsize=5.6)
+    ax.set_xticklabels([TICK[a] for a in arms], fontsize=8.4)
     ax.set_ylabel("DR sensitivity at 95% specificity")
     ax.set_ylim(0.30, 0.95)
     ax.grid(True, axis="y", color=GRID, linewidth=0.45, linestyle=":")
     ax.set_axisbelow(True)
-    ax.legend(frameon=False, fontsize=5.2, loc="lower left", handlelength=1.1)
-    ax.set_title(f"(a) {len(seeds)} seeds per arm, dots are single runs", fontsize=6.4, pad=4)
+    ax.legend(frameon=False, fontsize=6.8, loc="lower left", handlelength=1.1)
+    ax.set_title(f"(a) {len(seeds)} seeds per arm, dots are single runs.", fontsize=7.8, pad=4)
 
     ax2 = axes[1]
     for a in arms:
@@ -690,12 +690,12 @@ def fig12_threshold_transfer() -> Path:
     ax2.grid(True, color=GRID, linewidth=0.45, linestyle=":")
     ax2.set_axisbelow(True)
     ax2.tick_params(labelsize=5.2, length=2)
-    ax2.legend(frameon=False, fontsize=4.9, ncol=2, loc="lower right",
+    ax2.legend(frameon=False, fontsize=6.8, ncol=2, loc="lower right",
                handlelength=0.7, columnspacing=0.5, handletextpad=0.25,
                labelspacing=0.22, borderpad=0.1)
     ax2.text(0.98, 0.98, f"r = {np.corrcoef(ex_all, ls_all)[0, 1]:.2f}",
-             transform=ax2.transAxes, ha="right", va="top", fontsize=5.4)
-    ax2.set_title("(b) the loss is the ROC slope times that excess", fontsize=6.4, pad=4)
+             transform=ax2.transAxes, ha="right", va="top", fontsize=8.2)
+    ax2.set_title("(b) The loss is the ROC slope times that excess.", fontsize=7.8, pad=4)
 
     fig.tight_layout(pad=0.3, w_pad=1.0)
     return save(fig, "fig14_threshold_transfer")
@@ -735,17 +735,17 @@ def fig13_score_shift() -> Path:
                 linestyle="--", color=ACCENT, label="Test negatives")
         shift = tt["per_arm"][arm]["aggregate"]["negative_mean_shift"]
         ax.set_title(f"{arm}   Δμ = {shift['mean']:+.4f} ± {shift['sd']:.4f}",
-                     fontsize=5.8, pad=2.5)
+                     fontsize=7.2, pad=2.5)
         ax.set_xlim(0, 1)
         ax.set_ylim(0, None)
         ax.grid(True, color=GRID, linewidth=0.4, linestyle=":")
         ax.tick_params(labelsize=5.2, length=2)
     for ax in axes[-1]:
-        ax.set_xlabel("Predicted DR probability, negative images", fontsize=5.6, labelpad=1)
+        ax.set_xlabel("Predicted DR probability, negative images", fontsize=8.4, labelpad=1)
     for ax in axes[:, 0]:
-        ax.set_ylabel("Density", fontsize=5.6, labelpad=1)
+        ax.set_ylabel("Density", fontsize=8.4, labelpad=1)
     handles = axes[0, 0].get_legend_handles_labels()
-    fig.legend(*handles, fontsize=5.6, loc="upper center", ncol=2,
+    fig.legend(*handles, fontsize=8.4, loc="upper center", ncol=2,
                bbox_to_anchor=(0.5, 1.02), frameon=False, handlelength=1.4)
     fig.tight_layout(pad=0.25, rect=(0, 0, 1, 0.97), w_pad=0.6, h_pad=0.55)
     return save(fig, "fig15_score_shift")
@@ -764,16 +764,16 @@ def fig14_dca(arm: str = "E5") -> Path:
         ax.plot(thr, c["treat_all"], color="#A9743A", linewidth=0.9, linestyle="--",
                 label="Treat all")
         ax.axhline(0, color=NEUTRAL, linewidth=0.7, linestyle=":", label="Treat none")
-        ax.set_title(EP_LABEL[ep].replace("\n", " "), fontsize=6.4, pad=3)
+        ax.set_title(EP_LABEL[ep].replace("\n", " "), fontsize=7.8, pad=3)
         ax.set_xlim(0.05, 0.5)
         ax.set_ylim(-0.20, max(0.06, float(np.max(c["net_benefit"])) * 1.30))
-        ax.set_xlabel("Threshold probability", fontsize=5.8)
-        ax.set_ylabel("Net benefit", fontsize=5.8)
+        ax.set_xlabel("Threshold probability", fontsize=7.2)
+        ax.set_ylabel("Net benefit", fontsize=7.2)
         ax.grid(True, color=GRID, linewidth=0.4, linestyle=":")
         ax.tick_params(labelsize=5.2, length=2)
     for ax in axes.ravel()[len(eps):]:
         ax.axis("off")
-    axes.ravel()[0].legend(frameon=False, fontsize=5.2, loc="upper right",
+    axes.ravel()[0].legend(frameon=False, fontsize=6.8, loc="upper right",
                            handlelength=1.2, labelspacing=0.25)
     fig.tight_layout(pad=0.3, w_pad=0.8, h_pad=0.6)
     return save(fig, "fig7_decision_curves")
@@ -798,14 +798,14 @@ def fig15_quality_strata() -> Path:
     ax.bar(x + w / 2, bad, w, color=ACCENT, label="Bad (n = 85)",
            edgecolor="white", linewidth=0.4)
     for xi, u, b in zip(x, usable, bad):
-        ax.text(xi - w / 2, u + 0.004, f"{u:.3f}", ha="center", va="bottom", fontsize=5.0)
-        ax.text(xi + w / 2, b + 0.004, f"{b:.3f}", ha="center", va="bottom", fontsize=5.0)
+        ax.text(xi - w / 2, u + 0.004, f"{u:.3f}", ha="center", va="bottom", fontsize=6.8)
+        ax.text(xi + w / 2, b + 0.004, f"{b:.3f}", ha="center", va="bottom", fontsize=6.8)
     ax.set_xticks(x)
-    ax.set_xticklabels(arms, fontsize=6.4)
+    ax.set_xticklabels(arms, fontsize=7.8)
     ax.set_ylim(0.86, 0.98)
     ax.set_ylabel("Macro AUROC within stratum")
-    ax.set_title("(a) the bad stratum scores higher in every arm", fontsize=6.4, pad=4)
-    ax.legend(frameon=False, fontsize=5.6, ncol=2, loc="lower left", handlelength=1.1)
+    ax.set_title("(a) The bad stratum scores higher in every arm.", fontsize=7.8, pad=4)
+    ax.legend(frameon=False, fontsize=8.4, ncol=2, loc="lower left", handlelength=1.1)
     ax.grid(True, axis="y", color=GRID, linewidth=0.45, linestyle=":")
     ax.set_axisbelow(True)
 
@@ -816,12 +816,12 @@ def fig15_quality_strata() -> Path:
                    color=["#B9C4CF", ACCENT], edgecolor="white", linewidth=0.4)
     for b, v in zip(bars, [prev_u, prev_b]):
         ax2.text(b.get_x() + b.get_width() / 2, v + 0.005, f"{v:.3f}",
-                 ha="center", va="bottom", fontsize=5.8)
+                 ha="center", va="bottom", fontsize=7.2)
     ax2.set_xticks([0, 1])
-    ax2.set_xticklabels(["Usable", "Bad"], fontsize=6.4)
+    ax2.set_xticklabels(["Usable", "Bad"], fontsize=7.8)
     ax2.set_ylabel("DR prevalence in stratum")
     ax2.set_ylim(0, 0.26)
-    ax2.set_title("(b) the strata differ in case mix", fontsize=6.4, pad=4)
+    ax2.set_title("(b) The strata differ in case mix.", fontsize=7.8, pad=4)
     ax2.grid(True, axis="y", color=GRID, linewidth=0.45, linestyle=":")
     ax2.set_axisbelow(True)
 
@@ -849,14 +849,14 @@ def fig16_router() -> Path:
     ax.set_yscale("log")
     ax.set_ylim(2e-5, 3e-2)
     ax.set_xticks(x)
-    ax.set_xticklabels([s.capitalize() for s in levels], fontsize=6.4)
+    ax.set_xticklabels([s.capitalize() for s in levels], fontsize=7.8)
     ax.set_ylabel("|learned weight − fixed weight|")
     ax.grid(True, axis="y", color=GRID, linewidth=0.4, linestyle=":")
     ax.set_axisbelow(True)
-    ax.legend(frameon=False, fontsize=5.6, ncol=4, loc="upper center",
+    ax.legend(frameon=False, fontsize=8.4, ncol=4, loc="upper center",
               bbox_to_anchor=(0.5, 1.15), columnspacing=0.8, handlelength=0.9,
               handletextpad=0.3)
-    ax.set_title("(a) distance from released weights", fontsize=6.4, pad=13)
+    ax.set_title("(a) Distance from released weights.", fontsize=7.8, pad=13)
 
     ax2 = axes[1]
     y = np.arange(len(arms))[::-1]
@@ -867,17 +867,17 @@ def fig16_router() -> Path:
         e = interv[arm]
         ax2.text(e["max_abs_prob_change"] + 0.0018, yi,
                  f"max |Δp| {e['max_abs_prob_change']:.3f}\nΔAUROC {e['delta']:+.1e}",
-                 va="center", ha="left", fontsize=5.2, color="#333333",
+                 va="center", ha="left", fontsize=6.8, color="#333333",
                  linespacing=1.35)
     ax2.set_yticks(y)
-    ax2.set_yticklabels(arms, fontsize=6.4)
+    ax2.set_yticklabels(arms, fontsize=7.8)
     ax2.set_xlim(0, 0.108)
     ax2.set_ylim(-0.6, len(arms) - 0.4)
     ax2.set_xlabel("Largest per-image probability change")
     ax2.grid(True, axis="x", color=GRID, linewidth=0.4, linestyle=":")
     ax2.set_axisbelow(True)
     ax2.tick_params(axis="y", length=0)
-    ax2.set_title("(b) forcing the router back", fontsize=6.4, pad=6)
+    ax2.set_title("(b) Forcing the router back.", fontsize=7.8, pad=6)
 
     fig.tight_layout(pad=0.3, w_pad=1.2)
     return save(fig, "fig18_router_intervention")
@@ -914,14 +914,14 @@ def fig17_seed_replication() -> Path:
         ax.scatter(xi + offs, vals, s=9, color=ARM_COLORS[arm], zorder=3,
                    edgecolors="white", linewidths=0.35)
         ax.text(xi, 0.9515, f"sd {per_arm[arm]['sd']:.3f}", ha="center",
-                va="top", fontsize=4.9, color="#333333")
+                va="top", fontsize=6.8, color="#333333")
     ax.set_xticks(x)
-    ax.set_xticklabels(arms, fontsize=6.4)
+    ax.set_xticklabels(arms, fontsize=7.8)
     ax.set_ylim(0.885, 0.956)
     ax.set_ylabel("Macro AUROC, seed level")
     ax.grid(True, axis="y", color=GRID, linewidth=0.45, linestyle=":")
     ax.set_axisbelow(True)
-    ax.set_title("(a) four runs per design", fontsize=6.4, pad=4)
+    ax.set_title("(a) Four runs per design.", fontsize=7.8, pad=4)
 
     ax2 = axes[1]
     comps = [c for c in repl["comparisons"] if c["n_seeds"] > 1]
@@ -944,7 +944,7 @@ def fig17_seed_replication() -> Path:
     ax2.set_yticks(y)
     ax2.set_yticklabels(
         [f"{labels.get(c['label'], c['label'])}\n{c['mean_delta']:+.4f}" for c in comps],
-        fontsize=5.9, linespacing=1.5,
+        fontsize=7.2, linespacing=1.5,
     )
     ax2.set_xlim(-0.021, 0.027)
     ax2.set_ylim(-0.55, len(comps) - 0.45)
@@ -952,7 +952,7 @@ def fig17_seed_replication() -> Path:
     ax2.grid(True, axis="x", color=GRID, linewidth=0.45, linestyle=":")
     ax2.set_axisbelow(True)
     ax2.tick_params(axis="y", length=0)
-    ax2.set_title("(b) only E5 − E3 keeps its sign", fontsize=6.4, pad=4)
+    ax2.set_title("(b) Only E5 − E3 keeps its sign.", fontsize=7.8, pad=4)
 
     fig.tight_layout(pad=0.3, w_pad=1.1)
     return save(fig, "fig19_seed_replication")
@@ -991,16 +991,16 @@ def fig18_calibration_replication() -> Path:
         ax.plot(x, mean, color=ARM_COLORS[arm], linewidth=1.6, zorder=4,
                 marker="s", markersize=2.8, label=arm)
     ax.set_xticks(x)
-    ax.set_xticklabels([lab for _, lab in rules], fontsize=5.2, rotation=24, ha="right")
+    ax.set_xticklabels([lab for _, lab in rules], fontsize=6.8, rotation=24, ha="right")
     ax.set_ylabel("Mean per-endpoint ECE, test")
     ax.set_ylim(0.0, 0.20)
     ax.set_xlim(-0.25, len(rules) - 0.75)
     ax.grid(True, axis="y", color=GRID, linewidth=0.45, linestyle=":")
     ax.set_axisbelow(True)
-    ax.legend(frameon=False, fontsize=5.2, ncol=4, loc="upper center",
+    ax.legend(frameon=False, fontsize=6.8, ncol=4, loc="upper center",
               bbox_to_anchor=(0.5, 1.13), handlelength=0.9, columnspacing=0.6,
               handletextpad=0.25)
-    ax.set_title("(a) thin lines are single seeds", fontsize=6.4, pad=13)
+    ax.set_title("(a) Thin lines are single seeds.", fontsize=7.8, pad=13)
 
     ax2 = axes[1]
     y = np.arange(len(arms))[::-1]
@@ -1010,17 +1010,17 @@ def fig18_calibration_replication() -> Path:
         ax2.barh(y + (1.5 - j) * w, vals, w * 0.9, color=colors[j],
                  edgecolor="white", linewidth=0.3, label=lab)
     ax2.set_yticks(y)
-    ax2.set_yticklabels(arms, fontsize=6.4)
+    ax2.set_yticklabels(arms, fontsize=7.8)
     ax2.set_xlabel("Mean per-endpoint ECE")
     ax2.set_xlim(0, 0.185)
     ax2.grid(True, axis="x", color=GRID, linewidth=0.45, linestyle=":")
     ax2.set_axisbelow(True)
     ax2.tick_params(axis="y", length=0)
-    ax2.legend(frameon=False, fontsize=5.0, ncol=2, loc="lower right",
+    ax2.legend(frameon=False, fontsize=6.8, ncol=2, loc="lower right",
                handlelength=0.9, columnspacing=0.7, handletextpad=0.35,
                labelspacing=0.3)
-    ax2.set_title("(b) shift closes the gap, temperature does not",
-                  fontsize=6.4, pad=4)
+    ax2.set_title("(b) Shift closes the gap, temperature does not.",
+                  fontsize=7.8, pad=4)
 
     fig.tight_layout(pad=0.3, w_pad=1.0)
     return save(fig, "fig20_calibration_replication")
@@ -1055,7 +1055,7 @@ def main() -> int:
                     help="subset of keys, e.g. fig5 fig15")
     args = ap.parse_args()
     keys = args.only or list(BUILDERS)
-    fig_style.apply(8.5)
+    fig_style.apply(10.0, cjk=True)
     for k in keys:
         if k not in BUILDERS:
             raise SystemExit(f"unknown figure key {k}")
@@ -1063,7 +1063,6 @@ def main() -> int:
         BUILDERS[k]()
     print(f"\nall figures written to {ASSETS}")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
